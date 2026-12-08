@@ -1,7 +1,5 @@
 
-/* =====================================
-   GLOBAL SETTINGS
-===================================== */
+/* GENERAL */
 
 * {
     margin: 0;
@@ -9,255 +7,185 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    font-family: Arial, "Noto Sans Tamil", sans-serif;
-    background: #f5e8ce;
-    color: #5b1822;
+    font-family: "Noto Sans Tamil", Arial, sans-serif;
+    background: #fff8e9;
+    color: #650d0d;
     text-align: center;
-    overflow-x: hidden;
-    width: 100%;
 }
 
-img {
-    max-width: 100%;
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
 
 
-/* =====================================
-   DOOR OPENING SCREEN
-===================================== */
+/* DOOR SCREEN */
 
 .door-screen {
     position: fixed;
     inset: 0;
-    z-index: 1000;
-
-    background:
-        radial-gradient(circle, #82431b, #230b08 78%);
-
+    z-index: 9999;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #650d0d, #a52a2a, #4b0808);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-
+    justify-content: space-evenly;
+    padding: 20px;
     overflow: hidden;
-    color: #ffdf91;
-    padding: 15px;
 }
 
 .door-heading {
-    margin-bottom: 20px;
-    padding: 10px;
+    color: #ffdf83;
 }
 
 .door-heading p {
-    font-size: 20px;
-    color: #ffe2a0;
+    font-size: 22px;
+    margin-bottom: 12px;
 }
 
 .door-heading h1 {
     font-size: 27px;
-    margin: 12px 0;
-    color: #ffd56a;
-    line-height: 1.6;
+    margin-bottom: 10px;
 }
 
 .door-heading h2 {
-    color: #fff0c5;
-    font-size: 23px;
+    font-size: 25px;
 }
 
 
-/* =====================================
-   TEMPLE DOOR
-===================================== */
+/* TEMPLE DOOR */
 
 .temple-door {
-    width: min(340px, 85vw);
-    height: 380px;
-
-    padding: 10px;
-
-    border: 7px double #f3c65c;
-
-    background: linear-gradient(
-        135deg,
-        #c58a29,
-        #75400e
-    );
-
-    box-shadow:
-        0 0 20px #d9a63d,
-        0 0 45px rgba(255, 204, 80, 0.4);
+    width: min(85vw, 360px);
+    height: min(48vh, 430px);
+    perspective: 1200px;
 }
 
 .door-frame {
-    position: relative;
-    display: flex;
-
     width: 100%;
     height: 100%;
-
-    overflow: hidden;
-
-    border: 3px solid #f7d67b;
-    perspective: 800px;
+    position: relative;
+    display: flex;
+    background: #d49a36;
+    border: 10px solid #e7b84d;
+    box-shadow: 0 0 30px #f5c65e;
 }
 
 .door-panel {
     width: 50%;
     height: 100%;
-
-    background:
-        repeating-linear-gradient(
-            90deg,
-            #61210e,
-            #a94f17 12px,
-            #6c260e 25px
-        );
-
-    border: 3px solid #e9b84b;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
+    background: linear-gradient(
+        90deg,
+        #7a170d,
+        #bd5420,
+        #7a170d
+    );
+    border: 3px solid #f5ca64;
     position: relative;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: transform 2s ease-in-out;
-
+    transform-style: preserve-3d;
     backface-visibility: hidden;
-    will-change: transform;
+}
+
+.door-left {
+    transform-origin: left center;
+}
+
+.door-right {
+    transform-origin: right center;
 }
 
 .door-design {
-    width: 80%;
-    height: 85%;
-
-    border: 4px double #ffd56a;
-
+    color: #ffdf83;
+    font-size: 27px;
     display: flex;
     flex-direction: column;
-
-    align-items: center;
-    justify-content: space-around;
-
-    color: #ffdb70;
-    font-size: 27px;
-
-    box-shadow: inset 0 0 20px #341006;
+    gap: 17px;
 }
 
 .door-handle {
     position: absolute;
-
-    top: 48%;
     left: 50%;
-
+    top: 50%;
     transform: translate(-50%, -50%);
-
-    color: #ffe18a;
-    font-size: 24px;
-
+    color: gold;
+    font-size: 25px;
     z-index: 5;
-    pointer-events: none;
-
-    transition: opacity 0.5s;
 }
 
 
-/* =====================================
-   DOOR ANIMATION
-===================================== */
+/* OPEN DOOR ANIMATION */
 
 .door-screen.open .door-left {
-    transform: translateX(-100%);
+    transform: rotateY(-105deg);
 }
 
 .door-screen.open .door-right {
-    transform: translateX(100%);
+    transform: rotateY(105deg);
 }
 
-.door-screen.open .door-handle {
+.door-screen.open {
+    background: transparent;
+    transition: background 2s ease;
+    pointer-events: none;
+}
+
+.door-screen.open .door-heading,
+.door-screen.open .open-button,
+.door-screen.open .door-footer {
     opacity: 0;
+    transition: opacity 1s ease;
 }
 
 
-/* =====================================
-   OPEN BUTTON
-===================================== */
+/* OPEN BUTTON */
 
 .open-button {
-    margin-top: 25px;
-    padding: 15px 25px;
-
-    background: linear-gradient(
-        #ffdf83,
-        #bb8125
-    );
-
-    color: #54170c;
-
-    border: 3px solid #fff0b4;
-    border-radius: 30px;
-
+    padding: 15px 28px;
+    background: linear-gradient(#ffe69b, #d99a27);
+    border: 2px solid #fff0b5;
+    border-radius: 35px;
+    color: #650d0d;
     font-size: 18px;
     font-weight: bold;
-
-    cursor: pointer;
-
-    box-shadow: 0 0 20px #dba83f;
-
-    transition: 0.3s ease;
-}
-
-.open-button:hover {
-    transform: scale(1.06);
-    box-shadow: 0 0 30px #ffda70;
+    box-shadow: 0 5px 15px #310000;
 }
 
 .open-button:disabled {
     opacity: 0.7;
-    cursor: default;
 }
 
 .door-footer {
-    margin-top: 20px;
-    color: #ffe5ad;
+    color: #ffdf83;
+    font-size: 16px;
 }
 
 
-/* =====================================
-   MAIN INVITATION
-===================================== */
+/* INVITATION */
 
 .invitation {
     display: none;
-
+    max-width: 850px;
     width: 94%;
-    max-width: 900px;
-
-    margin: 25px auto;
-    padding: 30px 20px;
-
-    background: #fffaf0;
-
-    border: 8px double #c49a36;
-    border-radius: 18px;
-
-    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    margin: 20px auto;
+    padding: 25px 18px;
+    background: #fffdf6;
+    border: 4px double #c18b28;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #b9956040;
 }
 
 .invitation.show {
     display: block;
-    animation: appear 1.5s ease;
+    animation: invitationAppear 1.2s ease;
 }
 
-@keyframes appear {
+@keyframes invitationAppear {
     from {
         opacity: 0;
         transform: translateY(30px);
@@ -270,680 +198,234 @@ img {
 }
 
 
-/* =====================================
-   LOGO AND HEADING
-===================================== */
+/* LOGO */
 
 .logo {
-    width: 110px;
-    height: 110px;
-
+    width: 130px;
+    height: 130px;
     object-fit: contain;
-
-    border-radius: 50%;
-    border: 3px solid #c49a36;
-
-    margin-bottom: 15px;
+    margin: 10px auto;
 }
 
 .welcome {
-    color: #a27616;
-    font-size: 22px;
-    font-weight: bold;
+    color: #a46b14;
+    font-size: 20px;
+    margin: 10px;
 }
 
 .invitation h1 {
-    color: #811d2c;
-    font-size: 30px;
+    font-size: 29px;
     margin: 15px 0;
-    line-height: 1.6;
 }
 
 .address {
+    color: #7d4a20;
     font-size: 17px;
-    line-height: 1.8;
 }
 
 .divider {
-    color: #c49a36;
-    font-size: 25px;
+    color: #c18b28;
     margin: 20px;
+    font-size: 23px;
 }
 
 .invitation h2 {
-    color: #9b6d0c;
-    margin: 20px 0;
-    line-height: 1.6;
+    margin: 18px 0;
+    color: #8d1515;
 }
-
-
-/* =====================================
-   INVITATION TEXT
-===================================== */
 
 .invitation-text {
-    font-size: 18px;
-    line-height: 1.9;
-
-    margin: 20px auto;
-
+    line-height: 2;
+    margin: 15px auto;
     max-width: 650px;
 }
 
 
-/* =====================================
-   KRISHNA IMAGE
-===================================== */
+/* KRISHNA IMAGE */
 
 .main-image {
-    width: 280px;
-    max-width: 90%;
-
-    height: 350px;
-
-    object-fit: cover;
-
-    border: 5px solid #c49a36;
-    border-radius: 15px;
-
+    width: min(90%, 420px);
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 12px;
     margin: 20px auto;
 }
 
 
-/* =====================================
-   EVENT DETAILS AND PROGRAM
-===================================== */
+/* DETAILS AND PROGRAM */
 
 .details,
-.program {
-    background: #fff0d4;
-
-    border: 2px solid #c49a36;
+.program,
+.contact,
+.blessing,
+.countdown-section {
+    background: #fff3d7;
+    border: 1px solid #d7ae58;
     border-radius: 12px;
-
-    padding: 20px;
-
-    margin: 25px auto;
-
-    max-width: 650px;
-    width: 100%;
+    padding: 20px 12px;
+    margin: 20px 0;
 }
 
 .details p,
-.program p {
-    font-size: 18px;
-    line-height: 2;
+.program p,
+.contact p {
+    font-size: 17px;
+    line-height: 2.2;
 }
 
 
-/* =====================================
-   GALLERY
-===================================== */
+/* GALLERY */
 
 .gallery {
     display: flex;
     flex-wrap: wrap;
-
     justify-content: center;
-    align-items: center;
-
-    gap: 20px;
-
-    width: 100%;
-    margin: 25px auto;
+    gap: 15px;
+    margin: 20px 0;
 }
 
 .gallery-image {
-    display: block;
-
-    width: 260px;
-    max-width: 100%;
-
-    height: 280px;
-
+    width: min(100%, 330px);
+    max-height: 300px;
     object-fit: cover;
-
-    border: 4px solid #c49a36;
-    border-radius: 15px;
-
-    transition: transform 0.3s ease;
-}
-
-.gallery-image:hover {
-    transform: scale(1.04);
+    border-radius: 12px;
 }
 
 
-/* =====================================
-   COUNTDOWN TIMER
-===================================== */
-
-.countdown-section {
-    text-align: center;
-
-    padding: 35px 15px;
-    margin: 30px auto;
-
-    max-width: 850px;
-    width: 100%;
-
-    background: linear-gradient(
-        135deg,
-        #650d0d,
-        #a51d13,
-        #d49b25
-    );
-
-    color: #fff8dc;
-
-    border: 3px solid #e8c46a;
-    border-radius: 20px;
-
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-}
-
-.countdown-section h2 {
-    font-size: 26px;
-    margin-bottom: 25px;
-}
+/* COUNTDOWN */
 
 .countdown {
     display: flex;
-
-    justify-content: center;
     flex-wrap: wrap;
-
-    gap: 15px;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
 }
 
 .time-box {
-    background: #fff5dc;
-
-    color: #7b160e;
-
-    min-width: 100px;
-
-    padding: 18px 12px;
-
-    border-radius: 14px;
-    border: 2px solid #e7bd50;
+    background: #650d0d;
+    color: #fff3d7;
+    min-width: 95px;
+    padding: 15px 8px;
+    border-radius: 10px;
 }
 
 .time-box span {
-    font-size: 32px;
+    font-size: 28px;
     font-weight: bold;
 }
 
 .time-box p {
     margin-top: 7px;
-    font-weight: bold;
-}
-
-.countdown-message {
-    margin-top: 25px;
-
-    font-size: 18px;
-    font-weight: bold;
 }
 
 
-/* =====================================
-   BLESSINGS
-===================================== */
-
-.blessing {
-    background: #811d2c;
-
-    color: white;
-
-    padding: 25px 15px;
-
-    border-radius: 12px;
-
-    margin: 25px 0;
-}
+/* BLESSING */
 
 .blessing h2 {
-    color: #ffd875;
-}
-
-.blessing p {
-    font-size: 20px;
-    line-height: 1.8;
+    color: #a46b14;
 }
 
 
-/* =====================================
-   CONTACT
-===================================== */
-
-.contact {
-    margin: 25px 0;
-    line-height: 2;
-}
-
-
-/* =====================================
-   BUTTONS
-===================================== */
+/* BUTTONS */
 
 .buttons {
     display: flex;
     flex-wrap: wrap;
-
     justify-content: center;
-    align-items: center;
-
     gap: 12px;
-
-    margin: 25px 0;
+    margin: 20px 0;
 }
 
-.buttons a,
-.share-btn {
+.buttons a {
     text-decoration: none;
-
+    padding: 12px 20px;
     color: white;
-
-    padding: 13px 22px;
-
     border-radius: 8px;
-
     font-weight: bold;
-
-    border: none;
-
-    cursor: pointer;
-
-    font-size: 16px;
-
-    transition: 0.3s ease;
-}
-
-.buttons a:hover,
-.share-btn:hover {
-    transform: translateY(-3px);
-    opacity: 0.9;
 }
 
 .call-btn {
-    background: #8b1e2d;
+    background: #167d37;
 }
 
 .whatsapp-btn {
-    background: #168b48;
+    background: #159b50;
 }
 
 .map-btn {
-    background: #a27616;
+    background: #a52a2a;
 }
+
+
+/* SHARE BUTTON */
 
 .share-btn {
-    background: #5b1822;
-    margin-bottom: 20px;
+    background: #650d0d;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 17px;
+    margin: 15px;
 }
 
 
-/* =====================================
-   FOOTER
-===================================== */
+/* FOOTER */
 
 footer {
-    border-top: 1px solid #c49a36;
-
-    padding-top: 18px;
+    border-top: 1px solid #d7ae58;
     margin-top: 25px;
-
+    padding-top: 15px;
     font-size: 14px;
-    line-height: 1.8;
 }
 
 
-/* =====================================
-   DESIGNER CREDIT
-===================================== */
+/* DESIGNER CREDIT */
 
 .designer-credit {
+    padding: 15px;
+    color: #8d1515;
     text-align: center;
-
-    padding: 22px 10px;
-    margin: 20px auto 0;
-
-    background: #650d0d;
-
-    color: #fff5dc;
-
-    border-top: 3px solid #d4af37;
-}
-
-.designer-credit h3 {
-    color: #ffd76a;
-
-    margin: 8px 0;
-
-    font-size: 20px;
-}
-
-.designer-credit p {
     font-size: 14px;
 }
 
 
-/* =====================================
-   TABLET RESPONSIVE
-===================================== */
+/* MOBILE */
 
-@media screen and (max-width: 768px) {
+@media (max-width: 600px) {
 
     .door-heading h1 {
-        font-size: 23px;
-    }
-
-    .temple-door {
-        height: 330px;
-    }
-
-    .invitation {
-        width: 96%;
-        padding: 22px 15px;
-    }
-
-    .invitation h1 {
-        font-size: 26px;
-    }
-
-    .main-image {
-        height: 320px;
-    }
-
-    .gallery-image {
-        width: 42%;
-        height: 230px;
-    }
-
-    .countdown-section {
-        width: 100%;
-    }
-
-}
-
-
-/* =====================================
-   MOBILE RESPONSIVE
-===================================== */
-
-@media screen and (max-width: 480px) {
-
-    body {
-        font-size: 15px;
-    }
-
-    .door-screen {
-        padding: 10px;
-    }
-
-    .door-heading {
-        margin-bottom: 15px;
-    }
-
-    .door-heading p {
-        font-size: 17px;
-    }
-
-    .door-heading h1 {
-        font-size: 20px;
-        line-height: 1.6;
+        font-size: 21px;
     }
 
     .door-heading h2 {
-        font-size: 19px;
-    }
-
-    .temple-door {
-        width: 78%;
-        height: 290px;
-    }
-
-    .door-design {
         font-size: 22px;
     }
 
-    .open-button {
-        font-size: 14px;
-        padding: 12px 17px;
-    }
-
-    .door-footer {
-        font-size: 14px;
-    }
-
-    .invitation {
-        width: 96%;
-
-        margin: 10px auto;
-        padding: 18px 10px;
-
-        border-width: 5px;
-    }
-
-    .logo {
-        width: 85px;
-        height: 85px;
-    }
-
-    .welcome {
-        font-size: 19px;
+    .door-heading p {
+        font-size: 18px;
     }
 
     .invitation h1 {
-        font-size: 21px;
-        line-height: 1.7;
-    }
-
-    .address {
-        font-size: 14px;
-    }
-
-    .divider {
-        font-size: 20px;
-        margin: 12px;
+        font-size: 23px;
     }
 
     .invitation h2 {
-        font-size: 19px;
-    }
-
-    .invitation-text {
-        font-size: 15px;
-        line-height: 1.9;
-    }
-
-    .main-image {
-        width: 85%;
-        height: 280px;
-    }
-
-    .details,
-    .program {
-        width: 100%;
-        padding: 13px 9px;
-        margin: 18px auto;
+        font-size: 20px;
     }
 
     .details p,
     .program p {
-        font-size: 14px;
-        line-height: 2;
-    }
-
-    .gallery {
-        gap: 10px;
-    }
-
-    .gallery-image {
-        width: 85%;
-        height: 230px;
-    }
-
-    .blessing {
-        padding: 18px 10px;
-    }
-
-    .blessing h2 {
-        font-size: 20px;
-    }
-
-    .blessing p {
-        font-size: 16px;
-    }
-
-    .contact {
-        font-size: 14px;
-    }
-
-    .buttons {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 12px;
-
-        padding: 0 12px;
-    }
-
-    .buttons a {
-        width: 100%;
-        padding: 13px;
         font-size: 15px;
-    }
-
-    .share-btn {
-        width: 90%;
-        font-size: 14px;
-    }
-
-    footer {
-        font-size: 12px;
-    }
-
-    .countdown-section {
-        width: 100%;
-
-        padding: 22px 10px;
-
-        border-radius: 14px;
-    }
-
-    .countdown-section h2 {
-        font-size: 19px;
-    }
-
-    .countdown {
-        display: grid;
-
-        grid-template-columns: repeat(2, 1fr);
-
-        gap: 10px;
     }
 
     .time-box {
-        min-width: 0;
-        padding: 14px 8px;
+        min-width: 70px;
     }
 
     .time-box span {
-        font-size: 26px;
+        font-size: 23px;
     }
-
-    .time-box p {
-        font-size: 13px;
-    }
-
-    .countdown-message {
-        font-size: 15px;
-    }
-
-    .designer-credit h3 {
-        font-size: 18px;
-    }
-
 }
 
-
-/* =====================================
-   EXTRA SMALL MOBILE
-===================================== */
-
-@media screen and (max-width: 350px) {
-
-    .door-heading h1 {
-        font-size: 17px;
-    }
-
-    .temple-door {
-        height: 250px;
-    }
-
-    .invitation h1 {
-        font-size: 19px;
-    }
-
-    .main-image {
-        height: 230px;
-    }
-
-    .gallery-image {
-        height: 200px;
-    }
-
-    .time-box span {
-        font-size: 22px;
-    }
-
-}
-
-
-/* =====================================
-   SMALL HEIGHT SCREENS
-===================================== */
-
-@media screen and (max-height: 650px) {
-
-    .door-heading {
-        margin-bottom: 5px;
-    }
-
-    .door-heading h1 {
-        font-size: 19px;
-        margin: 5px 0;
-    }
-
-    .temple-door {
-        height: 230px;
-    }
-
-    .open-button {
-        margin-top: 12px;
-        padding: 10px 18px;
-    }
-
-    .door-footer {
-        margin-top: 10px;
-    }
-
-}
-
-
-/* =====================================
-   ACCESSIBILITY
-===================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-
-}
